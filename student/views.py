@@ -2,7 +2,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student, Course
 from .forms import StudentForm, CourseForm, EnrollmentForm
 
-# Create your views here.
 def student_index(request):
     students = Student.objects.all()
     courses = Course.objects.all()
@@ -10,7 +9,6 @@ def student_index(request):
 
 def select_student(request, student_id):
     student = get_object_or_404(Student, id=student_id)
-    # enrollment form: limit queryset to courses not already enrolled
     form = EnrollmentForm()
     form.fields['course'].queryset = Course.objects.exclude(id__in=student.course_set.values_list('id', flat=True))
     all_courses = Course.objects.all()
@@ -26,7 +24,6 @@ def add_course_to_student(request, student_id):
             course = form.cleaned_data['course']
             course.students.add(student)
         else:
-            # fallback for legacy manual select named 'course_id'
             course_id = request.POST.get('course_id')
             if course_id:
                 try:
@@ -92,7 +89,6 @@ def update_student(request, student_id):
             form.save()
             return redirect('student_detail', student_id=student.id)
         else:
-            # fallback: handle legacy/manual POST payload
             name = request.POST.get('name')
             if name:
                 student.name = name or student.name
@@ -120,7 +116,6 @@ def create_student(request):
             student = form.save()
             return redirect('student_detail', student_id=student.id)
         else:
-            # fallback: support legacy/manual POST payloads (name, age, dob, image)
             name = request.POST.get('name')
             if name:
                 age_val = request.POST.get('age')
