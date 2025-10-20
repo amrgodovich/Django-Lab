@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Student Detail</title>
+</head>
+<body>
+	<h1>Student detail</h1>
+
+	<p><strong>Name:</strong> {{ student.name }}</p>
+	<p><strong>Age:</strong> {{ student.age }}</p>
+	<p><strong>Date of birth:</strong> {{ student.dob }}</p>
+
+	{% if student.image %}
+		<div>
+			<strong>Photo:</strong><br />
+			<img src="{{ student.image.url }}" alt="{{ student.name }}" style="max-width:300px; height:auto;" />
+		</div>
+	{% else %}
+		<p><em>No photo uploaded.</em></p>
+	{% endif %}
+
+	<p>
+		<a href="{% url 'students' %}">Back to list</a>
+	</p>
+
+	<hr />
+	<h2>Enrollments</h2>
+	<form method="post" action="{% url 'student_add_course' student.id %}">
+		{% csrf_token %}
+		{{ form.as_p }}
+		<button type="submit">Add</button>
+	</form>
+
+	<h4>FORM METHOD</h4>
+	<form method="post" action="{% url 'student_add_course' student.id %}">
+		{% csrf_token %}
+		<label for="course_select">Add course:</label>
+		<select id="course_select" name="course_id">
+			<option value="">-- select --</option>
+			{% for course in all_courses %}
+				{% if course not in student.course_set.all %}
+					<option value="{{ course.id }}">{{ course.name }}</option>
+				{% endif %}
+			{% endfor %}
+		</select>
+		<button type="submit">Add</button>
+	</form>
+
+	<h3>Enrolled courses</h3>
+	{% if student.course_set.count %}
+		<ul>
+			{% for course in student.course_set.all %}
+				<li>
+					{{ course.name }}
+					<form method="post" action="{% url 'student_remove_course' student.id course.id %}" style="display:inline;">
+						{% csrf_token %}
+						<button type="submit">Remove</button>
+					</form>
+				</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+		<p>No enrolled courses.</p>
+	{% endif %}
+</body>
+</html>

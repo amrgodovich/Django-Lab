@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Courses</title>
+</head>
+<body>
+    <h1>Courses</h1>
+    <p><a href="{% url 'course_create' %}"><button type="button">Create Course</button></a></p>
+    {% if courses %}
+    <ul>
+        {% for c in courses %}
+            <li>{{ c.name }} ({{ c.students.count }}) - <a href="{% url 'course_detail' c.id %}">View</a></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No courses found.</p>
+    {% endif %}
+    <p><a href="{% url 'students' %}">Back to students</a></p>
+</body>
+</html>

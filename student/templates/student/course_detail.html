@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Course detail</title>
+</head>
+<body>
+    <h1>Course: {{ course.name }}</h1>
+    <p>Enrolled students ({{ course.students.count }}):</p>
+    <ul>
+        {% for s in course.students.all %}
+            <li>{{ s.name }} - <a href="{% url 'student_detail' s.id %}">View</a></li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'courses' %}">Back to courses</a></p>
+</body>
+</html>
