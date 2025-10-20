@@ -60,10 +60,7 @@
                 <td>
                     <a href="{% url 'course_detail' course.id %}"><button type="button">View</button></a>
                     <a href="{% url 'course_update' course.id %}"><button type="button">Edit</button></a>
-                    <form method="post" action="{% url 'course_delete' course.id %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" onclick="return confirm('Delete this course?');">Delete</button>
-                    </form>
+                    <a href="{% url 'course_delete' course.id %}"><button type="button">Delete</button></a>
                 </td>
             </tr>
             {% endfor %}

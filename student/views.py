@@ -80,11 +80,9 @@ def course_update(request, course_id):
 
 def course_delete(request, course_id):
     course = get_object_or_404(Course, id=course_id)
-    if request.method == 'POST':
-        course.delete()
-        return redirect('courses')
-    # fallback: redirect to courses
-    return redirect('courses')
+    course.delete()
+    return redirect('students')
+
 
 def update_student(request, student_id):
     student = get_object_or_404(Student, id=student_id)
